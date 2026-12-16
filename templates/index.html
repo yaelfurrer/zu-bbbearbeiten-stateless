@@ -19,6 +19,7 @@
                 <div for="text" class="ui pointing below label">Was gibbbt es zu tun?</div>
                 <div class="ui action input">
                     <input autofocus name="text" type="text" name="text" placeholder="Fürs Modul lernen...">
+                    <input type="date" name="date" placeholder="Datum" />
                     <button class="ui blue button" type="submit">Hinzufügen</button>
                 </div>
             </div>
@@ -27,7 +28,10 @@
 
         {% for todo in todos %}
         <div class="ui segment" style="overflow:hidden; position: relative">
-            <span class="ui header" style="margin-left: 0.5em;">{{todo.title}}</span>
+            <div style="display:flex; justify-content: space-between; margin-left: 1em;">
+                <span class="ui header">{{todo.title}}</span>
+                <span class="ui">{{todo.date.strftime("%d.%m.%Y")}}</span>
+            </div>
             {% if todo.isCompleted %}
             <a class="ui green left corner label" href="/update/{{loop.index0}}"><i
                     class="check square outline icon"></i></a>

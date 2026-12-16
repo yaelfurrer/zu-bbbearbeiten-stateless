@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import date
 
 todos = []
 
@@ -6,12 +7,13 @@ todos = []
 @dataclass
 class Todo:
     title: str
+    date: date
     isCompleted: bool = False
 
 
-def add(title):
+def add(title, todoDate):
     title = title.replace('b', 'bbb').replace('B', 'Bbb')
-    todos.append(Todo(title))
+    todos.append(Todo(title, date.fromisoformat(todoDate)))
 
 
 def get_all():
