@@ -32,3 +32,15 @@ def test_sort():
     # Then: They should be sorted by date
     for i in range(len(helper.todos) - 1):
         assert helper.todos[i].date < helper.todos[i + 1].date
+
+
+def test_get_csv():
+    # Given: I have a to-do with a comma in its title
+    helper.add("Lorem, ipsum", "2023-09-03")
+
+    # When: I get the to-dos as CSV
+    csv = helper.get_csv()
+
+    # Then: The CSV should be a string with the title quoted
+    assert isinstance(csv, str)
+    assert '"Lorem, ipsum",2023-09-03,False' in csv

@@ -1,3 +1,5 @@
+import csv
+import io
 from dataclasses import dataclass
 from datetime import date
 
@@ -27,3 +29,11 @@ def get(index):
 
 def update(index):
     todos[index].isCompleted = not todos[index].isCompleted
+
+
+def get_csv():
+    output = io.StringIO()
+    writer = csv.writer(output)
+    for todo in todos:
+        writer.writerow([todo.title, todo.date, todo.isCompleted])
+    return output.getvalue()
