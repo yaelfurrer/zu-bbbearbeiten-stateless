@@ -1,0 +1,16 @@
+name: Release from tag
+
+on:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/checkout@v6
+    - uses: ghalactic/github-release-from-tag@v6
