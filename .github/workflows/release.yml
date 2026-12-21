@@ -14,3 +14,21 @@ jobs:
     steps:
     - uses: actions/checkout@v6
     - uses: ghalactic/github-release-from-tag@v6
+
+  build-exe:
+    needs: publish
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+    - uses: sayyid5416/pyinstaller@v1
+      with:
+        spec: main.py
+        requirements: requirements.txt
+        options: --onefile, --add-data "templates;templates", --add-data "helper.py;."
+    - name: Upload
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run:
+        gh release upload ${{ github.ref_name }} ./dist/main.exe
