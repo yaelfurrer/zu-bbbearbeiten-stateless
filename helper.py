@@ -12,8 +12,9 @@ class Todo:
 
 
 def add(title, todoDate):
-    title = title.replace('b', 'bbb').replace('B', 'Bbb')
+    title = title.replace("b", "bbb").replace("B", "Bbb")
     todos.append(Todo(title, date.fromisoformat(todoDate)))
+    todos.sort(key=lambda x: x.date)
 
 
 def get_all():
